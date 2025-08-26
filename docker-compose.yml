@@ -1,0 +1,47 @@
+services:
+  # LiveKit server - Core WebRTC infrastructure
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit-server
+    command: --config /config/livekit.yaml --dev
+    restart: unless-stopped
+    network_mode: "host"
+    volumes:
+      - ./livekit.yaml:/config/livekit.yaml:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:7880/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis for agent state management (optional but recommended)
+  redis:
+    image: redis:7-alpine
+    container_name: livekit-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Piper TTS - Fast, lightweight, local TTS for real-time conversation
+  piper-tts:
+    image: rhasspy/wyoming-piper:latest
+    container_name: piper-tts
+    ports:
+      - "5000:5000"  # HTTP API port
+      - "10200:10200"  # Wyoming protocol port
+    volumes:
+      - ./piper-data:/data
+    restart: unless-stopped
+    command: >
+      --voice en_US-lessac-medium
+      --download-dir /data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

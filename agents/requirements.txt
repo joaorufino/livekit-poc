@@ -1,0 +1,28 @@
+# LiveKit Agent SDK - Updated versions
+livekit>=0.13.1
+livekit-agents>=0.10.2
+livekit-plugins-silero>=0.6.4
+
+# For Ollama integration
+httpx>=0.25.0
+
+# For JWT token generation
+PyJWT>=2.8.0
+
+# Optional: For local Whisper STT (comment out if using cloud STT)
+openai-whisper>=20231117
+
+# Optional: For better local TTS
+pyttsx3>=2.90
+
+# Optional: If you want to use cloud services instead
+# livekit-plugins-openai>=0.10.1
+# livekit-plugins-deepgram>=0.6.5
+# livekit-plugins-elevenlabs>=0.7.4
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Additional dependencies that might be needed
+numpy>=1.24.0
+aiohttp>=3.9.0
